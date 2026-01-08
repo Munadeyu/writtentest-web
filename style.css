@@ -1,0 +1,254 @@
+/* 基础样式重置 - 清除所有元素的默认边距和内边距 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* 盒模型设置为border-box，确保padding和border不影响元素总宽度 */
+}
+
+/* 页面基础样式 */
+body {
+    font-family: Arial, sans-serif; /* 设置字体为Arial */
+    background-color: #f8fbf9; /* 页面背景色 */
+    color: #333; /* 文本颜色 */
+    line-height: 1.6; /* 行高 */
+}
+
+/* 页面主容器样式 */
+.container {
+    display: flex; /* 使用flex布局 */
+    min-height: 100vh; /* 最小高度为视口高度 */
+    align-items: center; /* 垂直居中对齐 */
+    padding: 20px; /* 内边距 */
+    gap: 40px; /* 子元素之间的间距 */
+    max-width: 1200px; /* 最大宽度 */
+    margin: 0 auto; /* 水平居中 */
+}
+
+/* 左侧内容区域样式 */
+.left {
+    flex: 1; /* 占据剩余空间 */
+    max-width: 400px; /* 最大宽度 */
+}
+
+/* 左侧主标题样式 */
+.left h1 {
+    font-size: 40px; /* 字体大小 */
+    font-weight: bold; /* 字体粗细 */
+    margin-bottom: 10px; /* 底部外边距 */
+}
+
+/* 左侧副标题样式 */
+.left h2 {
+    font-size: 24px; /* 字体大小 */
+    font-weight: 600; /* 字体粗细 */
+    margin-bottom: 15px; /* 底部外边距 */
+}
+
+/* 左侧说明文字样式 */
+.left p {
+    font-size: 16px; /* 字体大小 */
+    color: #666; /* 文本颜色 */
+    margin-bottom: 40px; /* 底部外边距 */
+}
+
+/* 插图容器样式 */
+.pic {
+    width: 100%; /* 宽度100% */
+    height: 300px; /* 固定高度 */
+    display: flex; /* 使用flex布局 */
+    justify-content: center; /* 水平居中 */
+    align-items: center; /* 垂直居中 */
+    overflow: hidden; /* 隐藏溢出内容 */
+}
+
+/* 插图图片样式 */
+.pic img {
+    max-width: 100%; /* 最大宽度100% */
+    max-height: 100%; /* 最大高度100% */
+    object-fit: contain; /* 保持图片比例，居中显示 */
+}
+
+/* 右侧内容区域样式 */
+.right {
+    flex: 1; /* 占据剩余空间 */
+    display: flex; /* 使用flex布局 */
+    justify-content: center; /* 水平居中 */
+    align-items: center; /* 垂直居中 */
+}
+
+/* 上传卡片样式 */
+.card {
+    background: white; /* 背景色 */
+    border-radius: 12px; /* 圆角 */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* 阴影效果 */
+    padding: 30px; /* 内边距 */
+    width: 100%; /* 宽度100% */
+    max-width: 450px; /* 最大宽度 */
+}
+
+/* 卡片标题样式 */
+.card h3 {
+    font-size: 20px; /* 字体大小 */
+    font-weight: 600; /* 字体粗细 */
+    margin-bottom: 20px; /* 底部外边距 */
+}
+
+/* 文件上传区域样式 */
+.upload-box {
+    border: 2px dashed #d0d7de; /* 虚线边框 */
+    border-radius: 8px; /* 圆角 */
+    background-color: #f6f8fa; /* 背景色 */
+    padding: 50px 20px; /* 内边距 */
+    text-align: center; /* 文本居中 */
+    cursor: pointer; /* 鼠标指针样式 */
+    margin-bottom: 25px; /* 底部外边距 */
+}
+
+/* 上传区域悬停样式 */
+.upload-box:hover {
+    border-color: #4a90e2; /* 边框颜色变化 */
+    background-color: #f0f7ff; /* 背景色变化 */
+}
+
+/* 上传图标容器样式 */
+.cloud-icon {
+    margin-bottom: 15px; /* 底部外边距 */
+    display: flex; /* 使用flex布局 */
+    justify-content: center; /* 水平居中 */
+    align-items: center; /* 垂直居中 */
+}
+
+/* 上传图标样式 */
+.cloud-icon img {
+    width: 48px; /* 宽度 */
+    height: 48px; /* 高度 */
+    object-fit: contain; /* 保持图片比例 */
+    max-width: 100%; /* 最大宽度100% */
+    max-height: 100%; /* 最大高度100% */
+}
+
+/* 上传区域提示文字样式 */
+.upload-box p {
+    font-size: 14px; /* 字体大小 */
+    color: #666; /* 文本颜色 */
+    max-width: 300px; /* 最大宽度 */
+    margin: 0 auto; /* 水平居中 */
+}
+
+/* 按钮组样式 */
+.buttons {
+    display: flex; /* 使用flex布局 */
+    gap: 15px; /* 按钮之间的间距 */
+    margin-bottom: 30px; /* 底部外边距 */
+    justify-content: center; /* 水平居中 */
+}
+
+/* 按钮基础样式 */
+.btn-gray,
+.btn-blue {
+    padding: 12px 24px; /* 内边距 */
+    border-radius: 8px; /* 圆角 */
+    font-size: 16px; /* 字体大小 */
+    font-weight: 500; /* 字体粗细 */
+    cursor: pointer; /* 鼠标指针样式 */
+    min-width: 140px; /* 最小宽度 */
+    font-family: inherit; /* 继承父元素字体 */
+    transition: all 0.2s ease; /* 过渡效果 */
+}
+
+/* 蓝色按钮样式 */
+.btn-blue {
+    background-color: #4a90e2; /* 背景色 */
+    color: white; /* 文本颜色 */
+    border: none; /* 无边框 */
+}
+
+/* 灰色按钮样式 */
+.btn-gray {
+    background-color: white; /* 背景色 */
+    color: #4a90e2; /* 文本颜色 */
+    border: 1px solid #4a90e2; /* 边框 */
+}
+
+/* 进度指示器容器样式 */
+.progress {
+    display: flex; /* 使用flex布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+    position: relative; /* 相对定位 */
+    margin-top: 20px; /* 顶部外边距 */
+    height: 40px; /* 高度 */
+}
+
+/* 进度指示器连接线样式 */
+.progress::before {
+    content: ''; /* 内容为空 */
+    position: absolute; /* 绝对定位 */
+    top: 50%; /* 距离顶部50% */
+    left: 50%; /* 距离左侧50% */
+    transform: translate(-50%, -50%); /* 居中对齐 */
+    width: 200px; /* 宽度 */
+    height: 2px; /* 高度 */
+    background-color: #4a90e2; /* 背景色 */
+    z-index: 1; /* 层级 */
+}
+
+/* 进度步骤样式 */
+.step {
+    width: 24px; /* 宽度 */
+    height: 24px; /* 高度 */
+    border-radius: 50%; /* 圆形 */
+    background-color: #d0d7de; /* 背景色 */
+    position: relative; /* 相对定位 */
+    z-index: 2; /* 层级 */
+    display: flex; /* 使用flex布局 */
+    justify-content: center; /* 水平居中 */
+    align-items: center; /* 垂直居中 */
+    font-size: 12px; /* 字体大小 */
+    font-weight: 500; /* 字体粗细 */
+    color: white; /* 文本颜色 */
+    margin: 0 20px; /* 外边距 */
+}
+
+/* 已完成步骤样式 */
+.step.done {
+    background-color: #4a90e2; /* 背景色 */
+}
+
+/* 已完成步骤的√符号样式 */
+.step.done::after {
+    content: '✓'; /* 内容为√ */
+    font-size: 12px; /* 字体大小 */
+    font-weight: bold; /* 字体粗细 */
+}
+
+/* 当前步骤样式 */
+.step.current {
+    background-color: #4a90e2; /* 背景色 */
+    font-weight: 600; /* 字体粗细 */
+}
+
+/* 响应式设计 - 移动端样式 */
+@media (max-width: 768px) {
+    /* 容器改为垂直布局 */
+    .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    /* 左侧内容区域最大宽度100% */
+    .left {
+        max-width: 100%;
+    }
+    
+    /* 按钮组改为垂直布局 */
+    .buttons {
+        flex-direction: column;
+    }
+    
+    /* 按钮宽度100% */
+    .btn-gray,
+    .btn-blue {
+        width: 100%;
+    }
+}

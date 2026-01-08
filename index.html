@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- 字符编码设置 -->
+    <meta charset="UTF-8">
+    <!-- 响应式设计视口设置 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 页面标题 -->
+    <title>Upload Resume</title>
+    <!-- 引入CSS样式文件 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 页面主容器 -->
+    <div class="container">
+        <!-- 左侧内容区域 -->
+        <div class="left">
+            <!-- 页面主标题 -->
+            <h1>Finish!</h1>
+            <!-- 页面副标题 -->
+            <h2>Upload Your Resume</h2>
+            <!-- 说明文字 -->
+            <p>Upload your resume, the platform will help you parse and optimize, you can also skip this step</p>
+            <!-- 插图区域 -->
+            <div class="pic">
+                <img src="image.png" alt="Resume upload illustration" width="100%" height="100%" object-fit="contain">
+            </div>
+        </div>
+        
+        <!-- 右侧上传卡片区域 -->
+        <div class="right">
+            <!-- 上传卡片容器 -->
+            <div class="card">
+                <!-- 卡片标题 -->
+                <h3>Upload file</h3>
+                
+                <!-- 文件上传区域 -->
+                <div class="upload-box" onclick="document.getElementById('file').click()">
+                    <!-- 上传图标 -->
+                    <div class="cloud-icon">
+                        <img src="update.png" alt="Upload icon" width="48" height="48">
+                    </div>
+                    <!-- 上传提示文字 -->
+                    <p>Drag your resume file to this area, or click on the area to select the appropriate file to upload</p>
+                    <!-- 隐藏的文件输入框 -->
+                    <input type="file" id="file" accept=".pdf,.doc,.docx" style="display: none;">
+                </div>
+                
+                <!-- 按钮组 -->
+                <div class="buttons">
+                    <!-- 上一步按钮 -->
+                    <button class="btn-gray">Last step</button>
+                    <!-- 完成按钮 -->
+                    <button class="btn-blue">Finish</button>
+                </div>
+                
+                <!-- 进度指示器 -->
+                <div class="progress">
+                    <!-- 第1步，已完成 -->
+                    <div class="step done"></div>
+                    <!-- 第2步，已完成 -->
+                    <div class="step done"></div>
+                    <!-- 第3步，当前步骤 -->
+                    <div class="step current">3</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript代码 - 处理文件上传和显示文件名 -->
+    <script>
+        // 获取文件输入框和上传区域元素
+        const fileInput = document.getElementById('file');
+        const uploadBox = document.querySelector('.upload-box');
+        
+        // 创建文件名显示元素
+        const fileNameDisplay = document.createElement('div');
+        fileNameDisplay.className = 'file-name';
+        fileNameDisplay.style.cssText = `
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f0f7ff;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #4a90e2;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+        `;
+        
+        // 将文件名显示元素添加到上传区域
+        uploadBox.appendChild(fileNameDisplay);
+        
+        // 监听文件选择事件
+        fileInput.addEventListener('change', function(e) {
+            // 获取选择的文件
+            const file = e.target.files[0];
+            if (file) {
+                // 显示文件名和大小
+                fileNameDisplay.innerHTML = `
+                    <span>${file.name} (${(file.size / 1024).toFixed(1)} KB)</span>
+                    <button onclick="removeFile()" style="
+                        background: none;
+                        border: none;
+                        color: #4a90e2;
+                        cursor: pointer;
+                        font-size: 16px;
+                        padding: 0;
+                        margin: 0;
+                    ">×</button>
+                `;
+                fileNameDisplay.style.display = 'flex';
+            }
+        });
+        
+        // 移除文件函数
+        function removeFile() {
+            fileInput.value = '';
+            fileNameDisplay.style.display = 'none';
+        }
+        
+        // 处理拖拽上传
+        uploadBox.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            uploadBox.style.borderColor = '#4a90e2';
+            uploadBox.style.backgroundColor = '#f0f7ff';
+        });
+        
+        uploadBox.addEventListener('dragleave', function() {
+            uploadBox.style.borderColor = '#d0d7de';
+            uploadBox.style.backgroundColor = '#f6f8fa';
+        });
+        
+        uploadBox.addEventListener('drop', function(e) {
+            e.preventDefault();
+            uploadBox.style.borderColor = '#d0d7de';
+            uploadBox.style.backgroundColor = '#f6f8fa';
+            
+            // 获取拖拽的文件
+            const file = e.dataTransfer.files[0];
+            if (file) {
+                // 创建一个新的FileList对象
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(file);
+                fileInput.files = dataTransfer.files;
+                
+                // 触发change事件，显示文件名
+                fileInput.dispatchEvent(new Event('change'));
+            }
+        });
+    </script>
+</body>
+</html>
